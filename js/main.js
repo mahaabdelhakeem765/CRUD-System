@@ -51,22 +51,29 @@ goBtn.addEventListener("click", () => {
 })
 
 
-// Open Add Modal
-// addProductBtn.addEventListener("click", () => {
-//     productModal.show();
-// })
+// Set Modal => Add || Edit
+const setModalToADD = () => {
+    document.querySelector(".modal-title").textContent = "Add Product";
+    document.querySelector(".modal-footer > .btn-secondary").classList.remove("d-none");
+    saveBtn.textContent = "save";
+    saveBtn.classList.replace("btn-outline-info", "btn-dark");
+}
+const setModalToEdit = () => {
+    document.querySelector(".modal-title").textContent = "Edit Product";
+    document.querySelector(".modal-footer > .btn-secondary").classList.add("d-none")
+    saveBtn.textContent = "Update";
+    saveBtn.classList.replace("btn-dark", "btn-outline-info");
+}
+//  Open Add Modal
+const openAddProductModal = () => {
+    isEditing = false;
+    actionIndex = null;
+    clearInputs();
+    setModalToADD();
+    productModal.show();
+}
 addProductBtn.forEach(btn => {
-    btn.addEventListener("click", () => {
-        isEditing = false;
-        actionIndex = null;
-        clearInputs();
-        document.querySelector(".modal-title").textContent = "Add Product";
-        document.querySelector(".modal-footer > .btn-secondary").classList.remove("d-none")
-        saveBtn.textContent = "save";
-        saveBtn.classList.replace("btn-outline-info", "btn-dark")
-        isEditing = false;
-        productModal.show();
-    })
+    btn.addEventListener("click", openAddProductModal)
 })
 
 // Stop the default effect of the form
@@ -128,17 +135,15 @@ function editProduct(index){
     clearInputs();
     isEditing = true;
     actionIndex = index;
+
     const product = productsList[index];
     inputProductName.value = product.name;
     inputProductPrice.value = product.price;
     inputProductCetagory.value = product.category;
     inputProductDescription.value = product.description;
 
-    document.querySelector(".modal-title").textContent = "Edit Product";
-    document.querySelector(".modal-footer > .btn-secondary").classList.add("d-none")
-    saveBtn.textContent = "Update";
-    saveBtn.classList.replace("btn-dark", "btn-outline-info");
-    document.querySelector
+    
+    setModalToEdit();
     productModal.show();
     // setTimeout(() => validateAll(), 100);
 
